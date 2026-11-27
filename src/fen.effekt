@@ -19,7 +19,7 @@ def fenToColor(fen: String): Bool = {
 
 def fenToBoard(fen: String): Board = {
 
-  def charToPiece(c: Char): Piece / Exception[WrongFormat] = {  
+  def charToPiece(c: Char): Piece / throw[WrongFormat] = {
     c match {    
       case 'K' => King(true)
       case 'Q' => Queen(true)
@@ -53,8 +53,8 @@ def fenToBoard(fen: String): Board = {
         val piece = 
         try { 
           charToPiece(c) 
-        } with Exception[WrongFormat] { 
-          def raise(e, msg) = panic(msg) 
+        } with throw[WrongFormat] { e =>
+          panic(e.message)
         }
         result = Cons(Some(piece), result)
         ()
