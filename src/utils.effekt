@@ -16,13 +16,11 @@ def toCharList(str: String): List[Char] = {
 
 def contains(string: String, char: Char): Bool = {
   val charlist = string.toCharList()
-  var contains = false
-  charlist.foreach { (x) {l} =>
-    if (x == char) {
-      contains = true
-      l.break()
+  catch {
+    charlist.foreach { x =>
+      if (x == char) do throw(true)
     }
+    false
   }
-  return contains
 }
 
